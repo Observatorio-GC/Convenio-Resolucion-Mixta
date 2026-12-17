@@ -57,6 +57,7 @@
         <script src="data/NUEVOS_16.js"></script>
         <script src="data/PROGRAMADO_17.js"></script>
         <script src="data/REALIZADO_18.js"></script>
+        <script src="js/conteo-areas.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
@@ -989,6 +990,39 @@
         });
         bounds_group.addLayer(layer_REALIZADO_18);
         map.addLayer(layer_REALIZADO_18);
+        var conteoAreas = L.control({position: 'bottomleft'});
+        conteoAreas.onAdd = function() {
+            var panel = L.DomUtil.create('div', 'conteo-areas');
+            var detalles = document.createElement('details');
+            detalles.open = true;
+            var titulo = document.createElement('summary');
+            titulo.textContent = 'Puntos por área';
+            detalles.appendChild(titulo);
+            var descripcion = document.createElement('p');
+            descripcion.textContent = 'Nuevos, programados y realizados';
+            detalles.appendChild(descripcion);
+            var lista = document.createElement('div');
+            lista.className = 'conteo-areas-lista';
+            contarPuntosPorArea(json_reasempresas_2, [
+                json_NUEVOS_16, json_PROGRAMADO_17, json_REALIZADO_18
+            ]).forEach(function(area) {
+                var cuadro = document.createElement('div');
+                cuadro.className = 'conteo-areas-cuadro';
+                var nombre = document.createElement('span');
+                nombre.textContent = area.nombre;
+                var total = document.createElement('strong');
+                total.textContent = area.total;
+                cuadro.appendChild(nombre);
+                cuadro.appendChild(total);
+                lista.appendChild(cuadro);
+            });
+            detalles.appendChild(lista);
+            panel.appendChild(detalles);
+            L.DomEvent.disableClickPropagation(panel);
+            L.DomEvent.disableScrollPropagation(panel);
+            return panel;
+        };
+        conteoAreas.addTo(map);
         var overlaysTree = [
         {label: '<b>Casos Bacheo</b>',  selectAllCheckbox: true, children: [
             {label: '<img src="legend/REALIZADO_18.png" /> REALIZADO', layer: layer_REALIZADO_18},
