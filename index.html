@@ -996,24 +996,39 @@
             var detalles = document.createElement('details');
             detalles.open = true;
             var titulo = document.createElement('summary');
-            titulo.textContent = 'Puntos por área';
+            titulo.textContent = 'Bacheos por área';
             detalles.appendChild(titulo);
             var descripcion = document.createElement('p');
             descripcion.textContent = 'Nuevos, programados y realizados';
             detalles.appendChild(descripcion);
             var lista = document.createElement('div');
             lista.className = 'conteo-areas-lista';
-            contarPuntosPorArea(json_reasempresas_2, [
-                json_NUEVOS_16, json_PROGRAMADO_17, json_REALIZADO_18
-            ]).forEach(function(area) {
+            contarPuntosPorArea(json_reasempresas_2, {
+                nuevos: json_NUEVOS_16,
+                programados: json_PROGRAMADO_17,
+                realizados: json_REALIZADO_18
+            }).forEach(function(area) {
                 var cuadro = document.createElement('div');
                 cuadro.className = 'conteo-areas-cuadro';
-                var nombre = document.createElement('span');
+                var nombre = document.createElement('strong');
                 nombre.textContent = area.nombre;
-                var total = document.createElement('strong');
-                total.textContent = area.total;
                 cuadro.appendChild(nombre);
-                cuadro.appendChild(total);
+                var cifras = document.createElement('div');
+                cifras.className = 'conteo-areas-cifras';
+                [
+                    ['Programados', area.programados],
+                    ['Nuevos', area.nuevos],
+                    ['Realizados', area.realizados],
+                    ['Total', area.total]
+                ].forEach(function(dato) {
+                    var linea = document.createElement('span');
+                    linea.textContent = dato[0] + ': ';
+                    var valor = document.createElement('strong');
+                    valor.textContent = dato[1];
+                    linea.appendChild(valor);
+                    cifras.appendChild(linea);
+                });
+                cuadro.appendChild(cifras);
                 lista.appendChild(cuadro);
             });
             detalles.appendChild(lista);

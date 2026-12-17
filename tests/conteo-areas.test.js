@@ -24,11 +24,15 @@ const capa = (...puntos) => ({
 });
 const conteos = contexto.contarPuntosPorArea(
     { features: [area('A'), area('A'), area('B')] },
-    [capa([1, 1], [5, 5]), capa([0, 5]), capa([11, 5])]
+    {
+        nuevos: capa([1, 1], [5, 5]),
+        programados: capa([0, 5], [2, 2]),
+        realizados: capa([11, 5])
+    }
 );
 assert.equal(JSON.stringify(conteos), JSON.stringify([
-    { nombre: 'A', total: 2 },
-    { nombre: 'B', total: 2 }
+    { nombre: 'A', nuevos: 1, programados: 2, realizados: 0, total: 3 },
+    { nombre: 'B', nuevos: 1, programados: 2, realizados: 0, total: 3 }
 ]));
 assert.throws(() => contexto.puntoEnArea([1, 1], { type: 'LineString' }), /no admitida/);
 console.log('Pruebas de conteo aprobadas');

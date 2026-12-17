@@ -25,14 +25,20 @@
             gap: 4px;
         }
         .conteo-areas-cuadro {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            align-items: center;
             padding: 5px 7px;
             background: #fff;
             border: 1px solid #ddd;
             border-radius: 3px;
+        }
+        .conteo-areas-cifras {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2px 6px;
+            margin-top: 3px;
+            font-size: 11px;
+        }
+        .conteo-areas-cifras span:last-child {
+            font-size: calc(11px + 1pt);
         }
         html, body, #map {
 			overflow: hidden;

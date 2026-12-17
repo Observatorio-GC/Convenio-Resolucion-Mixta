@@ -48,13 +48,16 @@ function contarPuntosPorArea(areas, capasPuntos) {
         var nombre = area.properties.DESCRIPCION;
         if (!nombre || !area.geometry) throw new Error('Área sin nombre o geometría');
         if (!porNombre[nombre]) {
-            porNombre[nombre] = { nombre: nombre, total: 0, geometrias: [] };
+            porNombre[nombre] = {
+                nombre: nombre, nuevos: 0, programados: 0, realizados: 0,
+                total: 0, geometrias: []
+            };
             resultados.push(porNombre[nombre]);
         }
         porNombre[nombre].geometrias.push(area.geometry);
     });
-    capasPuntos.forEach(function(capa) {
-        capa.features.forEach(function(feature) {
+    ['nuevos', 'programados', 'realizados'].forEach(function(estado) {
+        capasPuntos[estado].features.forEach(function(feature) {
             if (!feature.geometry || feature.geometry.type !== 'Point') {
                 throw new Error('Se esperaba una geometría de punto');
             }
@@ -62,12 +65,19 @@ function contarPuntosPorArea(areas, capasPuntos) {
                 if (area.geometrias.some(function(geometria) {
                     return puntoEnArea(feature.geometry.coordinates, geometria);
                 })) {
+                    area[estado]++;
                     area.total++;
                 }
             });
         });
     });
     return resultados.map(function(area) {
-        return { nombre: area.nombre, total: area.total };
+        return {
+            nombre: area.nombre,
+            nuevos: area.nuevos,
+            programados: area.programados,
+            realizados: area.realizados,
+            total: area.total
+        };
     });
 }
